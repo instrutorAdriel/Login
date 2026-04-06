@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import atlantafx.base.controls.*?>
+<?import atlantafx.base.theme.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!--
+    agenda-model.fxml
+    Tela principal de agendamento do salão.
+
+    Estrutura geral:
+    ┌─────────────┬──────────────────────┬──────────────┐
+    │  Sidebar    │   Grade de horários  │  Painel de   │
+    │  Calendário │   (centro)           │  detalhes    │
+    │  Filtros    │                      │  (direita)   │
+    └─────────────┴──────────────────────┴──────────────┘
+
+    Controller: AgendaController
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demo.CadastroController"
+            styleClass="agenda-root"
+            stylesheets="@../css/agenda.css">
+
+    <!-- ══════════════════════════════════════════════
+         TOPO — barra de título e ação principal
+    ══════════════════════════════════════════════ -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+
+            <!-- Título do sistema -->
+            <VBox spacing="2">
+                <Label text="Agenda" styleClass="topbar-title"/>
+                <Label text="Gestão de horários e procedimentos" styleClass="topbar-sub"/>
+            </VBox>
+
+            <!-- Espaço flexível empurra os itens à direita -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Botão principal: abre o formulário de novo agendamento -->
+            <Button fx:id="btnNovoAgendamento"
+                    text="Novo agendamento"
+                    styleClass="button-outlined-accent">
+                    <!--onAction="#abrirFormularioAgendamento">-->
+        <graphic>
+            <FontIcon iconLiteral="mdi2p-plus" iconSize="14"/>
+        </graphic>
+    </Button>
+
+    <!-- Avatar do administrador logado -->
+            <Label fx:id="lblAdmin" text="AD" styleClass="avatar-circle"/>
+
+        </HBox>
+    </top>
+
+    <!-- ══════════════════════════════════════════════
+         CENTRO — layout de três colunas
+    ══════════════════════════════════════════════ -->
+    <center>
+        <HBox>
+
+            <!-- ──────────────────────────────────────
+                 COLUNA ESQUERDA — Calendário e filtros
+            ────────────────────────────────────────── -->
+            <VBox styleClass="sidebar-left" spacing="20" minWidth="230" maxWidth="230">
+
+                <!-- Mini-calendário mensal -->
+                <VBox spacing="6">
+                    <Label text="CALENDÁRIO" styleClass="section-label"/>
+
+                    <!-- Navegação do mês -->
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Button fx:id="btnMesAnterior"
+                                styleClass="button-icon"
+                                >
+                            <graphic>
+                                <FontIcon iconLiteral="mdi2c-chevron-left" iconSize="16"/>
+                            </graphic>
+                        </Button>
+
+                        <!-- Label do mês e ano, atualizado pelo controller -->
+                        <Label fx:id="lblMesAno"
+                               text="Março 2026"
+                               styleClass="cal-month-title"
+                               HBox.hgrow="ALWAYS"/>
+
+                        <Button fx:id="btnProximoMes"
+                                styleClass="button-icon"
+                                >
+                            <graphic>
+                                <FontIcon iconLiteral="mdi2c-chevron-right" iconSize="16"/>
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <!--
+                        DatePicker configurado como picker inline (sem campo de texto).
+                        O AtlantaFX estiliza o CalendarView do DatePicker nativamente.
+                        A seleção do dia chama o metodo onDiaSelecionado() no controller.
+                    -->
+                    <DatePicker fx:id="datePicker"
+                                styleClass="date-picker-inline"
+
+                                showWeekNumbers="false"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Filtro por categoria de procedimento -->
+                <VBox spacing="6">
+                    <Label text="PROCEDIMENTOS" styleClass="section-label"/>
+
+                    <!--
+                        ToggleGroup garante que apenas uma categoria fique ativa.
+                        Os botões são estilizados como tags/chips pelo AtlantaFX
+                        através da classe "button-outlined-pill".
+                    -->
+                    <FlowPane hgap="6" vgap="6">
+                        <fx:define>
+                            <ToggleGroup fx:id="toggleCategoria"/>
+                        </fx:define>
+
+                        <ToggleButton text="Todos"
+                                      toggleGroup="$toggleCategoria"
+                                      selected="true"
+                                      styleClass="button-outlined-pill"
+                                      />
+                        <ToggleButton text="Cabelo"
+                                      toggleGroup="$toggleCategoria"
+                                      styleClass="button-outlined-pill"
+                                      />
+                        <ToggleButton text="Unhas"
+                                      toggleGroup="$toggleCategoria"
+                                      styleClass="button-outlined-pill"
+                                      />
+                        <ToggleButton text="Estética"
+                                      toggleGroup="$toggleCategoria"
+                                      styleClass="button-outlined-pill"
+                                      />
+                        <ToggleButton text="Maquiagem"
+                                      toggleGroup="$toggleCategoria"
+                                      styleClass="button-outlined-pill"
+                                      />
+                    </FlowPane>
+                </VBox>
+
+            </VBox>
+
+            <!-- ──────────────────────────────────────
+                 COLUNA CENTRAL — Grade de horários do dia
+            ────────────────────────────────────────── -->
+            <VBox HBox.hgrow="ALWAYS" styleClass="center-pane" spacing="12">
+
+                <!-- Cabeçalho da grade: data selecionada + resumo -->
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblDataSelecionada"
+                               text="Quarta-feira, 25 de março de 2026"
+                               styleClass="agenda-date-title"/>
+                        <Label fx:id="lblResumoAgendamentos"
+                               text="4 agendamentos · 2 vagas disponíveis"
+                               styleClass="agenda-date-sub"/>
+                    </VBox>
+
+                    <!-- Busca de cliente -->
+                    <TextField fx:id="txtBuscaCliente"
+                               promptText="Buscar cliente..."
+                               styleClass="text-field"
+                               prefWidth="220"
+                               >
+                    </TextField>
+                </HBox>
+
+                <!--
+                    ScrollPane envolve a grade de horários para
+                    permitir rolagem quando os horários excedem a altura da tela.
+                -->
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-agenda">
+                    <!--
+                        TableView principal da agenda.
+                        Cada linha representa um horário (08:00, 09:00, etc.).
+                        As colunas são: Horário | Agendamento.
+
+                        O controller popula o ObservableList<SlotAgenda> e
+                        configura as CellFactories para renderizar os blocos
+                        coloridos de agendamento ou o botão "+ livre".
+                    -->
+                    <TableView fx:id="tabelaAgenda"
+                               styleClass="table-agenda"
+                               editable="false"
+                               >
+                        <columns>
+                            <!-- Coluna de horário (ex.: "08:00") -->
+                            <TableColumn fx:id="colHorario"
+                                         text="Horário"
+                                         prefWidth="70"
+                                         resizable="false"
+                                         styleClass="col-horario"/>
+
+                            <!-- Coluna do bloco de agendamento -->
+                            <TableColumn fx:id="colAgendamento"
+                                         text="Agendamento"
+                                         styleClass="col-agendamento"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Nenhum horário configurado para este dia."
+                                   styleClass="table-placeholder"/>
+                        </placeholder>
+                    </TableView>
+                </ScrollPane>
+
+            </VBox>
+
+            <!-- ──────────────────────────────────────
+                 COLUNA DIREITA — Detalhes + Procedimentos
+            ────────────────────────────────────────── -->
+            <VBox styleClass="sidebar-right" spacing="16" minWidth="220" maxWidth="240">
+
+                <!-- Painel de detalhes do agendamento selecionado -->
+                <VBox spacing="8">
+                    <Label text="DETALHES" styleClass="section-label"/>
+
+                    <!--
+                        TitledPane colapsável com os dados do cliente selecionado.
+                        O controller preenche os campos quando um slot é clicado.
+                    -->
+                    <VBox styleClass="details-card" spacing="8">
+
+                        <!-- Avatar + nome do cliente -->
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <VBox spacing="1">
+                                <Label fx:id="lblNomeCliente"
+                                       text="Selecione um horário"
+                                       styleClass="detail-client-name"/>
+                                <Label fx:id="lblTelCliente"
+                                       text=""
+                                       styleClass="detail-client-sub"/>
+                            </VBox>
+                        </HBox>
+
+                        <Separator/>
+
+                        <!-- Informações do agendamento em grade -->
+                        <GridPane hgap="8" vgap="6">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="45"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="55"/>
+                            </columnConstraints>
+
+                            <Label text="Data" styleClass="detail-key" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <Label fx:id="lblDetalheData" text="--" styleClass="detail-val" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                            <Label text="Horário" styleClass="detail-key" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <Label fx:id="lblDetalheHorario" text="--" styleClass="detail-val" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+
+                            <Label text="Procedimento" styleClass="detail-key" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <Label fx:id="lblDetalheProcedimento" text="--" styleClass="detail-val" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                            <!--
+                                Badge de status.
+                                O controller aplica dinamicamente as classes CSS:
+                                "badge-success" (confirmado), "badge-warning" (pendente),
+                                "badge-danger" (cancelado).
+                            -->
+                            <Label fx:id="lblDetalheStatus"
+                                   text="--"
+                                   styleClass="badge"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="5"/>
+                        </GridPane>
+
+                    </VBox>
+                </VBox>
+
+                <!-- Lista de procedimentos disponíveis para seleção -->
+                <VBox spacing="6" VBox.vgrow="ALWAYS">
+                    <Label text="PROCEDIMENTOS" styleClass="section-label"/>
+
+                    <!--
+                        ListView de procedimentos.
+                        Cada item é um objeto Procedimento (nome, categoria, duracao, preco).
+                        A seleção chama onProcedimentoSelecionado() no controller.
+                    -->
+                    <ListView fx:id="listProcedimentos"
+                              styleClass="list-procedimentos"
+                              VBox.vgrow="ALWAYS"
+                              />
+                </VBox>
+
+                <!-- Botões de ação -->
+                <VBox spacing="6">
+                    <Button fx:id="btnSalvar"
+                            text="Salvar agendamento"
+                            styleClass="button-accent"
+                            maxWidth="Infinity"
+                            />
+                    <Button fx:id="btnCancelar"
+                            text="Cancelar agendamento"
+                            styleClass="button-outlined-danger"
+                            maxWidth="Infinity"
+                            />
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

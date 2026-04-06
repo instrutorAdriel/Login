@@ -1,0 +1,445 @@
+/*
+ * agenda.css
+ * Estilos visuais da tela de agendamento.
+ *
+ * O AtlantaFX expõe CSS variables que correspondem ao tema ativo
+ * (PrimerLight, PrimerDark, NordLight, etc.).
+ * Usamos essas variáveis aqui para que a tela respeite o tema escolhido.
+ *
+ * Variáveis principais usadas:
+ *   -color-base-0      → branco (fundo de card)
+ *   -color-base-1      → cinza muito claro (fundo de painel)
+ *   -color-base-2      → cinza claro (borda, separador)
+ *   -color-fg-default  → texto principal
+ *   -color-fg-muted    → texto secundário
+ *   -color-accent-fg   → cor de destaque (azul por padrão)
+ *   -color-success-fg  → verde (status confirmado)
+ *   -color-danger-fg   → vermelho (status cancelado)
+ *   -color-attention-fg→ amarelo/âmbar (status pendente)
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   RAIZ DA TELA
+══════════════════════════════════════════════════════════ */
+.agenda-root {
+    -fx-background-color: -color-base-1;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BARRA DE TOPO
+══════════════════════════════════════════════════════════ */
+.topbar {
+    -fx-background-color: -color-base-0;
+    -fx-border-color: -color-base-2;
+    -fx-border-width: 0 0 0.5 0;
+    -fx-padding: 10 20 10 20;
+}
+
+.topbar-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-fg-default;
+}
+
+.topbar-sub {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+/* Avatar circular para o usuário logado */
+.avatar-circle {
+    -fx-background-color: #534AB7;
+    -fx-text-fill: #EEEDFE;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-max-width: 32px;
+    -fx-max-height: 32px;
+    -fx-background-radius: 50%;
+    -fx-alignment: center;
+}
+
+/* Avatar menor (painel de detalhes) */
+.avatar-circle-sm {
+    -fx-background-color: #534AB7;
+    -fx-text-fill: #EEEDFE;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+    -fx-background-radius: 50%;
+    -fx-alignment: center;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR ESQUERDA
+══════════════════════════════════════════════════════════ */
+.sidebar-left {
+    -fx-background-color: -color-base-0;
+    -fx-border-color: -color-base-2;
+    -fx-border-width: 0 0.5 0 0;
+    -fx-padding: 16 12 16 12;
+}
+
+.section-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-fg-subtle;
+    -fx-letter-spacing: 0.06em;
+}
+
+/* DatePicker sem o campo de texto visível (exibe só o calendário) */
+.date-picker-inline > .combo-box-base > .arrow-button,
+.date-picker-inline > .combo-box-base > .text-field {
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+
+.cal-month-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-fg-default;
+}
+
+/* ToggleButtons de categoria — aparência de "pills" */
+.button-outlined-pill {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-base-2;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-font-size: 11px;
+    -fx-padding: 3 10 3 10;
+    -fx-text-fill: -color-fg-muted;
+    -fx-cursor: hand;
+}
+
+.button-outlined-pill:selected {
+    -fx-background-color: -color-accent-emphasis;
+    -fx-border-color: -color-accent-emphasis;
+    -fx-text-fill: white;
+}
+
+.button-outlined-pill:hover:selected {
+    -fx-background-color: -color-base-1;
+}
+
+/* Itens da lista de profissionais */
+.list-profissionais {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.list-profissionais .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 6 4 6;
+    -fx-background-radius: 6px;
+}
+
+.list-profissionais .list-cell:hover {
+    -fx-background-color: -color-base-1;
+}
+
+.list-profissionais .list-cell:selected {
+    -fx-background-color: -color-accent-subtle;
+}
+
+.prof-cell-name {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-fg-default;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COLUNA CENTRAL — GRADE DE HORÁRIOS
+══════════════════════════════════════════════════════════ */
+.center-pane {
+    -fx-padding: 16 16 16 16;
+    -fx-background-color: -color-base-1;
+}
+
+.agenda-date-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-fg-default;
+}
+
+.agenda-date-sub {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.scroll-agenda {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* ─── TableView da agenda ─────────────────────────────── */
+.table-agenda {
+    -fx-background-color: -color-base-0;
+    -fx-border-color: -color-base-2;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 0.5;
+}
+
+.table-agenda .table-row-cell {
+    -fx-border-color: transparent transparent -color-base-2 transparent;
+    -fx-border-width: 0 0 0.5 0;
+    -fx-padding: 0;
+}
+
+.table-agenda .table-row-cell:hover {
+    -fx-background-color: -color-accent-subtle;
+}
+
+.table-agenda .column-header-background {
+    -fx-background-color: -color-base-1;
+    -fx-border-color: transparent transparent -color-base-2 transparent;
+    -fx-border-width: 0 0 0.5 0;
+}
+
+.col-horario .table-cell {
+    -fx-background-color: -color-base-1;
+    -fx-border-color: transparent -color-base-2 transparent transparent;
+    -fx-border-width: 0 0.5 0 0;
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-fg-subtle;
+    -fx-padding: 6 8 6 8;
+    -fx-alignment: top-left;
+}
+
+/* ─── Blocos de agendamento por categoria ─────────────── */
+.appt-block {
+    -fx-padding: 5 8 5 8;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+/* Cabelo → roxo */
+.appt-block-purple {
+    -fx-background-color: #EEEDFE;
+    -fx-border-color: #534AB7;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 0 6 6 0;
+}
+.appt-block-purple .appt-client-name {
+    -fx-text-fill: #3C3489;
+    -fx-font-weight: 500;
+    -fx-font-size: 12px;
+}
+.appt-block-purple .appt-proc-name {
+    -fx-text-fill: #534AB7;
+    -fx-font-size: 11px;
+}
+
+/* Unhas → verde-teal */
+.appt-block-teal {
+    -fx-background-color: #E1F5EE;
+    -fx-border-color: #0F6E56;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 0 6 6 0;
+}
+.appt-block-teal .appt-client-name {
+    -fx-text-fill: #085041;
+    -fx-font-weight: 500;
+    -fx-font-size: 12px;
+}
+.appt-block-teal .appt-proc-name {
+    -fx-text-fill: #0F6E56;
+    -fx-font-size: 11px;
+}
+
+/* Estética → âmbar */
+.appt-block-amber {
+    -fx-background-color: #FAEEDA;
+    -fx-border-color: #854F0B;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 0 6 6 0;
+}
+.appt-block-amber .appt-client-name {
+    -fx-text-fill: #633806;
+    -fx-font-weight: 500;
+    -fx-font-size: 12px;
+}
+.appt-block-amber .appt-proc-name {
+    -fx-text-fill: #854F0B;
+    -fx-font-size: 11px;
+}
+
+/* Maquiagem → coral */
+.appt-block-coral {
+    -fx-background-color: #FAECE7;
+    -fx-border-color: #993C1D;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 0 6 6 0;
+}
+.appt-block-coral .appt-client-name {
+    -fx-text-fill: #712B13;
+    -fx-font-weight: 500;
+    -fx-font-size: 12px;
+}
+.appt-block-coral .appt-proc-name {
+    -fx-text-fill: #993C1D;
+    -fx-font-size: 11px;
+}
+
+/* Slot livre */
+.btn-slot-livre {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-base-2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 4px;
+    -fx-text-fill: -color-fg-subtle;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-padding: 2 8 2 8;
+}
+.btn-slot-livre:hover {
+    -fx-border-color: -color-accent-fg;
+    -fx-text-fill: -color-accent-fg;
+    -fx-background-color: -color-accent-subtle;
+}
+
+/* Slot de intervalo */
+.slot-intervalo {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-fg-subtle;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR DIREITA — DETALHES + PROCEDIMENTOS
+══════════════════════════════════════════════════════════ */
+.sidebar-right {
+    -fx-background-color: -color-base-0;
+    -fx-border-color: -color-base-2;
+    -fx-border-width: 0 0 0 0.5;
+    -fx-padding: 16 12 16 12;
+}
+
+/* Card de detalhes do agendamento */
+.details-card {
+    -fx-background-color: -color-base-1;
+    -fx-border-color: -color-base-2;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 0.5;
+    -fx-padding: 12;
+}
+
+.detail-client-name {
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-fg-default;
+}
+
+.detail-client-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.detail-key {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.detail-val {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-fg-default;
+}
+
+.detail-val-price {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-success-fg;
+}
+
+/* Badges de status */
+.badge {
+    -fx-font-size: 10px;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 10px;
+    -fx-font-weight: 500;
+}
+
+.badge-success {
+    -fx-background-color: #E1F5EE;
+    -fx-text-fill: #085041;
+}
+
+.badge-warning {
+    -fx-background-color: #FAEEDA;
+    -fx-text-fill: #633806;
+}
+
+.badge-danger {
+    -fx-background-color: #FCEBEB;
+    -fx-text-fill: #791F1F;
+}
+
+/* Lista de procedimentos */
+.list-procedimentos {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.list-procedimentos .list-cell {
+    -fx-background-color: -color-base-1;
+    -fx-border-color: -color-base-2;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 0.5;
+    -fx-padding: 8 10 8 10;
+    -fx-margin: 0 0 6 0;
+    -fx-cursor: hand;
+}
+
+.list-procedimentos .list-cell:hover {
+    -fx-border-color: -color-base-3;
+}
+
+.list-procedimentos .list-cell:selected {
+    -fx-background-color: -color-accent-subtle;
+    -fx-border-color: -color-accent-emphasis;
+    -fx-border-width: 1.5;
+}
+
+.proc-cell-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-fg-default;
+}
+
+.proc-cell-detail {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-fg-muted;
+}
+
+.proc-cell-price {
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-success-fg;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BOTÕES
+══════════════════════════════════════════════════════════ */
+.button-outlined-danger {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-danger-emphasis;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 0.5;
+    -fx-text-fill: -color-danger-fg;
+    -fx-cursor: hand;
+    -fx-padding: 7 0 7 0;
+}
+
+.button-outlined-danger:hover {
+    -fx-background-color: -color-danger-subtle;
+}
